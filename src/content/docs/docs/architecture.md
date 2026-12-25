@@ -71,20 +71,21 @@ Readable content follows an explicit order:
 3. future versioned PDF extraction;
 4. the immutable original PDF fallback.
 
-Remote HTML is bounded by host, byte, time, and redirect rules before logic sanitizes it. The stored
+The source extension fetches remote HTML within host, byte, and time limits and sanitizes it in its own
+process. Logic validates the result and applies a final safety gate. The stored
 artifact includes the manifestation, version, source URL, sanitizer version, and SHA-256. A non-exported,
 network-blocked WebView renders that verified private artifact under a deny-by-default content policy.
 
 Export writes a separate file through Android's document picker. `Read` never trusts that mutable copy.
-After export, logic can retain only the matching verified artifact already in cache. It does not refetch
+Before the export picker opens, logic tries to retain the matching verified artifact already in cache. It does not refetch
 a source that may now point to another revision.
 
 ## Extension trust boundary
 
 The host pins the official store identity and Ed25519 public key. User stores require explicit public-key
-fingerprint confirmation. Before installation or binding, PaperReader checks the signed package name,
-version, API compatibility, extension kind, byte size, SHA-256, signer certificate, exported service,
-and descriptor.
+fingerprint confirmation. Before installation, PaperReader checks the downloaded APK's byte size and
+SHA-256. Before installation and before binding, it checks the package name, version, API compatibility,
+extension kind, signer certificate, and exported service. It checks the descriptor when it binds.
 
 ```text
 refresh verified store
@@ -102,7 +103,8 @@ become `untrusted`. Neither state is silently removed or activated.
 
 ## Verification
 
-Run the local host gate from the PaperReader Android repository with JDK 21 and Android SDK 36/36.1:
+Run the local host gate from the PaperReader Android repository with JDK 21, Android SDK
+Platform 37.1, and Build-Tools 36.1.0:
 
 ```powershell
 .\gradlew.bat hostUnitTest hostLint :app:assembleDebug

@@ -1,10 +1,11 @@
 ---
 title: Screens
-description: Current Android screens, visible controls, states, and normal next actions.
+description: Android screens, visible controls, states, and normal next actions.
 ---
 
-This guide pairs current Android captures with the behavior documented by the host contract. Each
-image shows one visible state. The text explains what the screen owns and what the user can do next.
+This guide pairs Android captures with the behavior documented by the host contract. The captures date
+from August and September 2026 and use the Neobrutalism preset. The app now defaults to the Warm paper
+preset, so colors, type, and some controls look different. Each image shows one visible state. The text explains what the screen owns and what the user can do next.
 The local emulator audit below is marked explicitly so runtime evidence is not confused with a
 concept render.
 
@@ -50,7 +51,7 @@ request, saved file, or completed background task.
 
 ### Local emulator audit
 
-These captures were taken from the local API 36 emulator (`emulator-5554`) on 2026-09-07 after the
+These captures were taken from a local API 36 emulator on 2026-09-07 after the
 readable-document and Download queue smoke run. The run exercised real search, PDF download state,
 provider-backed HTML, and app-private asset caching. The final capture uses the unchanged
 Neobrutalism preset and shows the five additional PaperReader color choices in Appearance.
@@ -69,14 +70,14 @@ Neobrutalism preset and shows the five additional PaperReader color choices in A
 
 The local app connected run executed 85 app cases: all functional assertions passed, while one
 `ActivityScenarioRule` teardown reported that the activity did not reach `DESTROYED` after share
-redelivery. This harness-only result is recorded in the [testing guide](/paperreader-site/docs/testing/)
-and was not hidden by adding a GitHub-only test.
+redelivery. For connected-test commands and policy, see the
+[Android testing guide](https://github.com/ImAno177/PaperReader/blob/main/docs/TESTING.md).
 
 ## Root navigation
 
 | Root destination | Purpose | Typical next step |
 | --- | --- | --- |
-| Library | Open saved papers, filter, sort, organize, or start reading | Open a paper, use quick `Read`, or go to Search |
+| Library | Open saved papers, filter, sort, organize, or start reading | Tap a paper to read it, open its Paper details, or go to Search |
 | Search | Discover records across installed providers | Enter a query, inspect provider status, then open or save a result |
 | Updates | Review saved-search results, downloads, and pending work | Refresh, retry, cancel, remove, or open a completed result |
 | History | Return to recently opened papers | Reopen a paper or remove its History entry |
@@ -88,17 +89,18 @@ branch screens retain a back action instead of adding another root destination.
 ## Library screen
 
 Library owns the local collection. Its controls cover layout, sorting, filters, collection selection,
-and local search. A saved card can show the title, authors, provider/version context, reading status,
-annotation count, local-copy state, and a quick `Read` action.
+and local search. A saved card can show the title, source, year, reading status, progress, and
+highlight count. List cards also show authors and an identifier. Each card has a Paper details button.
 
 Normal flow:
 
 1. Choose list or grid layout.
 2. Search locally, sort, or apply a collection and reading-status filter.
-3. Open a card for Paper Detail, or use `Read` when a supported mobile version or local PDF exists.
+3. Tap a card to read it when a mobile version or local PDF exists. Use its Paper details button or a
+   long press to open Paper Detail.
 4. Manage versions, downloads, collections, status, or removal from Paper Detail.
 
-Library can show loading, data failure, an empty collection with `Find paper`, and a filter with no
+Library can show loading, data failure, an empty Library with `Find a paper`, and a filter with no
 matches. These states do not mean the same thing and should keep separate recovery actions.
 
 ## Search screen
@@ -111,7 +113,7 @@ Normal flow:
 
 1. Enter a title, phrase, or exact identifier.
 2. Submit and let providers settle independently.
-3. Retry only a failed provider when other results already exist.
+3. If a provider fails, use `Retry` to run the whole search again.
 4. Open a result and inspect the metadata preview.
 5. Choose `Save` to add the exact record to Library.
 
@@ -126,8 +128,9 @@ status, local files, and actions.
 
 Normal flow:
 
-1. Open a record from Library, Search, Updates, or History.
-2. Check identity, source, version, access, and license information.
+1. Open a record with its Paper details button in Library, with `Open` in Search, or from the Download
+   queue.
+2. Check identity, source, version, and license information.
 3. Choose a manifestation, then read, download, export, or open its source page.
 4. Use More actions to copy an identifier, manage collections, or remove the saved paper.
 
@@ -155,7 +158,7 @@ open in either frame.
 ## Original PDF reader
 
 The PDF reader is the fidelity fallback for a downloaded or imported file. It supports search, zoom,
-page navigation, exact-file progress, reading sessions, and page bookmarks. PDF text highlights remain
+page navigation, exact-file progress, reading sessions, page bookmarks, and the PDF's own outline. PDF text highlights remain
 disabled until the renderer has a stable selection and source-map contract.
 
 ## Updates and History
@@ -172,11 +175,16 @@ Removing a History entry does not remove the saved paper.
 | --- | --- | --- |
 | Appearance | Visual theme and System/Light/Dark mode | The controls are independent and persist separately |
 | Collections | Create, rename, delete, and inspect collections | Deleting a collection leaves its papers in Library |
-| Reading & imports | Import a local PDF into private storage | The file is selected, reviewed, validated, copied, then added |
+| Import PDF | Import a local PDF into private storage | The file is selected, reviewed, validated, copied, then added |
 | Background updates | Opt-in saved-search refresh and notifications | Checks are network-constrained and can be disabled without deleting searches |
-| Backup | Export or restore metadata | Restore previews counts and excludes PDFs, caches, credentials, and extension APKs |
+| Backup | Metadata and library backup, BibTeX and RIS transfer, and Markdown export | Imports and restores show a preview first; only the library backup includes PDFs |
 | Sources | Install, update, enable, disable, or inspect extensions | Signed metadata and PackageInstaller confirmation are required |
+| Tags | Rename or delete tags | Deleting a tag leaves its papers in Library |
+| Highlights | List every saved highlight, newest first | An entry opens the reader at the highlight in its exact document |
+| Stats | Library totals, reading time for the last seven days, and the reading streak | Daily minutes are not part of a backup |
 | Download queue | Inspect active, failed, and completed file work | Aggregate progress and per-task actions stay available from a dedicated branch |
+| Settings | Search and open app settings | Descriptions act as search terms |
+| Help and feedback | Links for help and reporting problems | This branch does not change Library data |
 | About | Product and license information | This screen does not change Library data |
 
 ## States outside the gallery

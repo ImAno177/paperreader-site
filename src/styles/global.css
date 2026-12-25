@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 @import './theme.css';
 
 :root {
@@ -57,6 +56,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(84px + env(safe-area-inset-top));
   scrollbar-gutter: stable;
 }
 
@@ -139,7 +139,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   min-height: 44px;
   overflow: hidden;
@@ -264,6 +264,7 @@ img {
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.09em;
+  word-spacing: 0.12em;
 }
 
 .hero-highlight {
@@ -324,6 +325,7 @@ img {
 }
 
 .button-secondary:hover {
+  color: var(--acid-ink);
   background: var(--paper);
 }
 
@@ -418,7 +420,6 @@ img {
 .story {
   padding-top: clamp(5rem, 10vw, 8.5rem);
   padding-bottom: clamp(5rem, 10vw, 8.5rem);
-  scroll-margin-top: calc(70px + env(safe-area-inset-top));
 }
 
 .story-heading {
@@ -433,6 +434,7 @@ img {
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.08em;
+  word-spacing: 0.12em;
 }
 
 .proof-chapter {
@@ -464,6 +466,7 @@ img {
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.075em;
+  word-spacing: 0.12em;
 }
 
 .proof-copy > p:not(.proof-index),

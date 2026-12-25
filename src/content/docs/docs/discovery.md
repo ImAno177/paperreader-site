@@ -51,8 +51,8 @@ write Room. `Save` is the explicit boundary that creates or updates the local re
 
 ## Partial failure is a first-class state
 
-Every provider can report loading, success, rate-limited, invalid, offline, or unavailable. A failed
-provider keeps its own recovery action and does not hide successful results from another provider. This
+Every provider can report loading, success, rate-limited, invalid, or unavailable. A failed
+provider shows a `Retry` action, which runs the whole search again, and does not hide successful results from another provider. This
 is why a screenshot showing one unavailable source does not prove that all discovery is unavailable.
 
 ## Google-to-arXiv recovery

@@ -16,7 +16,7 @@ Status: recovery guidance for implemented and conditional host behavior.
 
 1. Check whether the query is a title phrase or an exact identifier.
 2. Inspect provider cards and the `All sources` / `Has results` filters.
-3. Retry only the provider that is loading, rate-limited, invalid, or unavailable.
+3. If a source is rate-limited, invalid, or unavailable, choose `Retry`. This runs the whole search again.
 4. If `Search Google` appears, select an exact arXiv `/abs/`, `/html/`, or `/pdf/` result rather than
    saving a snippet.
 
@@ -51,8 +51,8 @@ valid local PDF exists, the original reader remains the fidelity fallback.
 
 ## Local PDF import fails
 
-Repeat `More > Reading & imports > Choose PDF` and confirm the picker still grants access to the file.
-Review the file size, detected metadata, and page count before `Import PDF`. An invalid or unavailable
+Repeat `More > Import PDF > Choose PDF` and confirm the picker still grants access to the file.
+Review the file name, size, and suggested title before `Import PDF`. An invalid or unavailable
 selection should leave the existing Library unchanged; choose a different file rather than deleting
 the Library entry.
 
@@ -65,8 +65,9 @@ reported instead of being guessed.
 
 ## A source is untrusted or orphaned
 
-Do not install an APK from a copied URL to bypass the state. Refresh the trusted store and inspect the
-package name, version, signer, hash, API compatibility, and extension kind. An untrusted signer cannot
+Do not install an APK from a copied URL to bypass the state. Refresh the trusted store, then expand
+the entry under `Blocked extensions` or `Unlisted extensions` to see its package name. Blocked extensions
+also show the reason and signer SHA-256. An untrusted signer cannot
 activate. An orphan is still installed but absent from a trusted catalog; it is shown for review and is
 not silently removed.
 

@@ -38,7 +38,6 @@ function updateControls(theme) {
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
   document.querySelectorAll('[data-role="theme-toggle"]').forEach((button) => {
-    button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
     button.setAttribute('title', `Switch to ${nextTheme} mode`);
     button.setAttribute('data-current-theme', theme);
@@ -130,6 +129,7 @@ export function initThemeSwitcher() {
   );
 
   document.querySelectorAll('[data-role="theme-toggle"]').forEach((button) => {
+    button.hidden = false;
     button.addEventListener('click', () => {
       if (transitionBusy) return;
       transitionBusy = true;

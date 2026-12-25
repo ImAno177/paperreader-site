@@ -38,7 +38,7 @@ specification, architecture guide, extension contract, or testing guide.
 | --- | --- |
 | Site | Astro 7 and Starlight |
 | Motion | GSAP, with reduced-motion handling |
-| Runtime | Node.js 22 or newer |
+| Runtime | Node.js 22.12 or newer |
 | Package manager | pnpm 10 with a frozen lockfile in CI |
 | Deployment | Static output on GitHub Pages |
 
@@ -46,7 +46,7 @@ specification, architecture guide, extension contract, or testing guide.
 
 ### Prerequisites
 
-- Node.js 22 or newer
+- Node.js 22.12 or newer
 - pnpm 10 or a compatible pnpm release
 
 ### Install and run locally
@@ -102,7 +102,7 @@ implementation or test evidence in the Android repository.
 
 Use a real product capture for every showcase image. Keep alt text and captions specific to the
 visible destination, theme, paper, and loading or error state when relevant. The
-`emulator-*.png` set is from the API 36 `emulator-5554` smoke run on 2026-09-07; it is intentionally
+`release-2026-09-07-*.png` set is from the API 36 emulator smoke run on 2026-09-07; it is intentionally
 documented as runtime evidence rather than a theme-paired landing capture. Do not turn a placeholder
 or a mock into a product claim.
 
@@ -133,7 +133,7 @@ src/layouts/                Landing-page document shell
 src/styles/                 Landing and documentation styles
 src/scripts/                Theme and motion helpers
 public/showcase/            Selected Android captures
-public/showcase/emulator-*.png  Latest local emulator audit captures
+public/showcase/release-2026-09-07-*.png  Latest local emulator audit captures
 showcase-inventory/         Reviewed capture inventory
 ```
 

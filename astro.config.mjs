@@ -14,6 +14,15 @@ export default defineConfig({
       description: 'Product and contributor documentation for PaperReader.',
       components: { ThemeSelect: './src/components/DocsThemeSelect.astro' },
       head: [
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap',
+          },
+        },
         {
           tag: 'script',
           content:

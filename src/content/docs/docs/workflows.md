@@ -40,7 +40,7 @@ creating a paper from incomplete text.
 Before you start: the paper must already be in Library. Collections and reading status organize a
 saved record; they do not establish its identity.
 
-1. Open `Library` and select the paper.
+1. Open `Library` and tap the paper's `Paper details` button, or long-press its card.
 2. In Paper Detail, open `More actions`.
 3. Choose `Manage collections` and select existing collections, or create one from `More > Collections`.
 4. Change `Reading status` to unread, reading, or finished as the paper moves through your workflow.
@@ -61,7 +61,7 @@ export alone does not guarantee that an app-private offline artifact was retaine
 2. Check `Versions & files` for a supported mobile version or a local PDF.
 3. Choose the mobile read action when a verified HTML manifestation is available. PaperReader resolves
    the exact version, sanitizes it, stores its hash and provenance, and opens a network-blocked reader.
-4. Use `Paper contents`, `Search this paper`, Reading layout, or citation links while reading.
+4. Use `Paper contents`, `Search mobile paper`, Reading layout, or citation links while reading.
 5. To annotate, select text inside one paragraph, heading, list item, caption, or table cell, then choose
    `Highlight selection`. Add an optional note and save it.
 6. Reopen the same saved paper from Library. A retained verified artifact can open without a network.
@@ -80,7 +80,7 @@ Before you start: Paper Detail must expose a safe PDF source, or the paper must 
 PDF.
 
 1. From Paper Detail, request `Download PDF` for a manifestation with a safe PDF source.
-2. Watch the task in `Updates`. A download can be queued, running, complete, failed, cancelled, or
+2. Watch the task in `Updates` or `More > Download queue`. A download can be queued, running, complete, failed, cancelled, or
    retried.
 3. When the local copy is ready, choose the PDF read action.
 4. Search the PDF, jump to a validated page, zoom, and use page bookmarks.
@@ -97,12 +97,12 @@ highlights remain unavailable because the current renderer has no stable selecti
 Before you start: keep the source file accessible to Android's document picker through the end of the
 review and copy steps.
 
-1. Open `More > Reading & imports`.
+1. Open `More > Import PDF`.
 2. Choose `Choose PDF` and select a local document through the Android picker.
-3. Review the file name, size, detected title, and page count.
+3. Review the file name, size, and suggested title.
 4. Enter or correct the paper title if required.
 5. Choose `Import PDF` and wait for the validated copy to finish.
-6. Choose `Open imported paper`, or find it in Library later.
+6. Choose `Open paper`, or find it in Library later.
 
 The selected file is copied into app-private staging before the library entry is committed. Invalid,
 unreadable, too-large, or no-longer-available files leave the existing Library unchanged.
@@ -118,7 +118,7 @@ enabled network and optional Android notification permission for alerts.
 1. Run a Search query and choose `Save search` after the provider results are visible.
 2. Open `Updates` to find the saved-search entry.
 3. Choose `Refresh` for a manual check. Existing results remain when the new check fails.
-4. Open a new hit, save it to Library, or mark a hit read.
+4. Choose `Save` to add a hit to Library, then `Open`. Choose `Mark read` to clear its new state.
 5. To automate checks, open `More > Background updates` and enable saved-search refresh. Grant Android
    notification access if you want notifications.
 
@@ -130,11 +130,12 @@ attention. A failed refresh keeps the last useful snapshot.
 
 ## Back up and restore metadata
 
-Before you start: choose a user-controlled location for the backup file. Keep PDFs and other original
-documents separately because the metadata archive does not contain their bytes.
+Before you start: choose a user-controlled location for the backup file. The metadata archive does not
+contain PDFs. To include local PDFs, use the library backup described in
+[Backup and transfer](../organizing/#backup-and-transfer).
 
 1. Open `More > Backup`.
-2. Choose `Create metadata backup` and save the exported file to a user-selected location.
+2. Under `Metadata backup`, choose `Create backup` and save the exported file to a user-selected location.
 3. Remember that the backup contains metadata, saved searches, and related local records, not PDFs,
    downloads, caches, extension APKs, credentials, or filesystem paths.
 4. To restore, choose `Restore from backup` and select a backup file.
@@ -154,7 +155,8 @@ verified through an independent channel.
 
 1. Open `More > Sources`.
 2. Refresh or preview a signed store when a store is available.
-3. Inspect the package, version, roles, release information, and signer fingerprint.
+3. Expand the store's releases and check the name, version, license, and compatibility. When you add a
+   store, compare its public-key SHA-256.
 4. Confirm the store action, then confirm the Android PackageInstaller prompt.
 5. Return to Sources and inspect the installed, updated, disabled, orphaned, or untrusted state.
 6. Disable a provider when it should not participate in discovery. Existing provenance remains visible.
@@ -164,5 +166,5 @@ binding. A package broadcast or a store listing does not bypass verification. Us
 their signed store identity and public-key trust to be checked before a release is considered.
 
 Result: a verified package becomes available through the bounded extension contract after Android user
-confirmation. `Untrusted`, `orphaned`, failed, and cancelled states remain visible for review and are not
+confirmation. `Blocked extensions` (untrusted), `Unlisted extensions` (orphaned), failed, and cancelled states remain visible for review and are not
 silently activated or removed.

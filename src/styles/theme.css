@@ -18,6 +18,10 @@
   transition: color 120ms ease, transform 100ms ease;
 }
 
+.theme-toggle[hidden] {
+  display: none;
+}
+
 .theme-toggle::before {
   content: '';
   position: absolute;

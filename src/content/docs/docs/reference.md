@@ -19,7 +19,7 @@ Status: reference map for the current pre-1.0 host contract.
 | `Search` | Discovery, recent queries, provider states | Preview, Save, `Search Google` recovery |
 | `Updates` | Saved-search refreshes and persisted tasks | Refresh, retry, cancel, remove |
 | `History` | Reading sessions and return points | Reopen or remove a history entry |
-| `More` | Secondary settings and data workflows | Appearance, Collections, imports, Background updates, Backup, Sources, About |
+| `More` | Secondary settings and data workflows | Appearance, Collections, Tags, Import PDF, Download queue, Stats, Highlights, Background updates, Backup, Sources, Settings, About, Help and feedback |
 
 On narrow screens these are bottom-navigation items. On wider layouts they become a navigation rail.
 Detail and More branches keep a back action.
@@ -56,8 +56,8 @@ document.
 
 The current host contract does not ship silent or privileged extension installation, arbitrary code
 loading, unsanitized remote HTML, cloud-only parsing, fuzzy automatic merges, collaboration, hosted sync,
-OCR, annotation export, cross-revision annotation re-anchoring, production-grade TeX conversion, broad
-PDF reflow, resumable downloads, automatic backup, or user-selected storage roots.
+OCR, cross-revision annotation re-anchoring, production-grade TeX conversion, broad PDF reflow, automatic
+backup, or user-selected storage roots.
 
 When a screen shows a fallback or unavailable state, read it as a boundary of the current contract rather
 than a promise that the deferred feature exists behind a hidden switch.

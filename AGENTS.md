@@ -5,7 +5,7 @@ This file lists only rules specific to this Astro site.
 
 ## Build and dependencies
 
-- Use pnpm 10 and Node.js 22 or newer, as CI does.
+- Use pnpm 10 and Node.js 22.12 or newer, as CI does.
 - Install with `pnpm install --frozen-lockfile`. Keep `pnpm-lock.yaml` in sync with `package.json`.
 - Dependency overrides live in `pnpm-workspace.yaml`, not in `package.json`.
 - Before opening a pull request, `BASE_PATH=/paperreader-site pnpm build` must pass. In PowerShell,
@@ -25,5 +25,6 @@ This file lists only rules specific to this Astro site.
 - Verify product claims against the PaperReader product specification. The Android repository is the
   source of truth.
 - Extend the nearest existing docs page before adding a route.
-- Links and image paths must work under `/paperreader-site/`. Check changed links with `pnpm preview`.
+- Links and image paths must work under `/paperreader-site/`. After a build,
+  `pnpm check:links` checks every internal link, anchor, and image in `dist/`.
 - Never commit `.agents/scratch/`. It is gitignored.

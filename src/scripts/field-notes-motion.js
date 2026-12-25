@@ -21,8 +21,7 @@ export async function initFieldNotesMotion() {
         start: 'top 88%',
         once: true,
         onEnter: (elements) => {
-          gsap.fromTo(elements, { opacity: 0, y: 12 }, {
-            opacity: 1,
+          gsap.fromTo(elements, { y: 12 }, {
             y: 0,
             duration: 0.42,
             stagger: 0.055,

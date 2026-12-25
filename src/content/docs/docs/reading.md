@@ -23,7 +23,7 @@ PaperReader resolves readable content in this order:
 5. the original PDF when the file exists.
 
 The current mobile path is the exact-version arXiv HTML manifestation. Other papers can be PDF-only or
-unavailable. Paper Detail names the available version, source, access, and license before the user
+unavailable. Paper Detail names the available version, source, and license before the user
 chooses an action.
 
 ## The mobile reader
@@ -36,6 +36,8 @@ The verified reader provides:
 - adjustable text size from 85% to 200%, line spacing, and side margins;
 - responsive figures, MathML, and horizontally scrollable wide tables;
 - exact-document highlights with optional notes when the selection is supported;
+- `Listen`, which reads the paper aloud with the device's text-to-speech engine while the reader is open;
+- quote sharing with a short citation;
 - a reachable original-PDF action when a source file exists.
 
 The WebView is non-exported, network-blocked, and fed sanitized content with a deny-by-default policy.
@@ -78,7 +80,7 @@ than evicting an explicitly retained paper.
 ## Original PDF fallback
 
 The original PDF reader supports search, zoom, page navigation, exact-file progress, reading sessions,
-and page bookmarks. Text highlights remain disabled until the PDF renderer exposes a stable source-map
+page bookmarks, and the PDF's own outline. Windows at least 840 dp wide can show two pages side by side. Text highlights remain disabled until the PDF renderer exposes a stable source-map
 contract. This is a fidelity boundary, not a missing label in the HTML reader.
 
 ## Annotation identity
