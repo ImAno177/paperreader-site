@@ -40,12 +40,16 @@ changing its source record.
 The library can be organized without a cloud account:
 
 - Collections are many-to-many. Removing a collection never removes its papers.
+- Tags are separate labels. Add them with `Edit tags` in Paper Detail, then filter Library by tag.
+- `More > Highlights` lists every saved highlight, and `More > Stats` shows library totals, the last
+  seven days of reading time, and the reading streak.
 - History records opened papers and can remove an entry without deleting the saved paper.
 - Bookmarks and annotations stay attached to the exact local document or PDF page they describe.
 - Saved searches keep a provider snapshot and can be refreshed from Updates.
 - Downloads and extraction tasks appear in the Updates queue with progress, retry, cancel, or remove
   actions.
-- Metadata backup and local PDF import live under More and keep their review steps explicit.
+- Metadata and library backup, BibTeX and RIS transfer, Markdown notes export, and local PDF import
+  live under More. Imports and restores show a preview before they change the library.
 
 ## Paper Detail and versions
 
@@ -55,7 +59,8 @@ status that are available for the saved paper.
 
 From a manifestation card, the user can choose a mobile reader when a verified HTML version exists,
 download a PDF, open a source or landing page, export readable HTML, manage collections, change reading
-status, copy an identifier, or remove the saved paper. Each version and local artifact remains separate,
+status, copy an identifier, or remove the saved paper. While a source with citation data is installed and
+enabled, a Citations section lists references and citing papers. Each version and local artifact remains separate,
 so an updated manifestation does not silently replace the exact version already read.
 
 ## Reading and local files
@@ -73,8 +78,10 @@ The mobile reader provides:
 - Adjust text size from 85% to 200%, line spacing, and side margins.
 - Select one passage and save a highlight with an optional research note. The anchor is tied to the
   exact document hash and is not moved to another revision.
+- Listen to the paper with the device's text-to-speech engine, at 0.75× to 2× speed.
+- Share a selected quote with a short citation.
 - Open the original PDF when the source exists. The original PDF reader provides search, zoom, page
-  navigation, progress, and page bookmarks.
+  navigation, progress, page bookmarks, the PDF's own outline, and a two-page layout on wide windows.
 
 Readable HTML is sanitized before it is stored, and the reader WebView is network-blocked. The
 original PDF remains the fidelity fallback when the provider has no supported HTML or the network/cache
@@ -106,7 +113,8 @@ without deleting the provider records needed to display saved-paper provenance.
 
 Appearance has independent controls for built-in and community themes, plus System, Light, or Dark mode.
 The host uses adaptive navigation and 48 dp semantic touch targets.
-The English UI makes error and recovery states explicit, and state is not communicated by color alone.
+The UI is available in English and Vietnamese, and `App language` under Appearance selects one or follows
+the system. It makes error and recovery states explicit, and state is not communicated by color alone.
 
 The default product is local-first. Metadata, reading state, history, collections, annotations, and
 backups remain on the device. There is no default account, advertising SDK, analytics pipeline, cloud
@@ -117,5 +125,5 @@ artifact.
 
 PaperReader does not silently merge similar papers, render unsanitized remote HTML, compile untrusted
 TeX in the host process, or promise that a lossy conversion is exact. Collaboration, hosted sync, OCR,
-annotation export, cross-revision annotation movement, production-grade TeX or PDF reflow, resumable
-downloads, automatic backup, and user-selected storage remain outside the current 1.0 scope.
+cross-revision annotation movement, production-grade TeX or PDF reflow, automatic backup, and
+user-selected storage remain outside the current 1.0 scope.

@@ -80,7 +80,7 @@ Before you start: Paper Detail must expose a safe PDF source, or the paper must 
 PDF.
 
 1. From Paper Detail, request `Download PDF` for a manifestation with a safe PDF source.
-2. Watch the task in `Updates`. A download can be queued, running, complete, failed, cancelled, or
+2. Watch the task in `Updates` or `More > Download queue`. A download can be queued, running, complete, failed, cancelled, or
    retried.
 3. When the local copy is ready, choose the PDF read action.
 4. Search the PDF, jump to a validated page, zoom, and use page bookmarks.
@@ -97,7 +97,7 @@ highlights remain unavailable because the current renderer has no stable selecti
 Before you start: keep the source file accessible to Android's document picker through the end of the
 review and copy steps.
 
-1. Open `More > Reading & imports`.
+1. Open `More > Import PDF`.
 2. Choose `Choose PDF` and select a local document through the Android picker.
 3. Review the file name, size, detected title, and page count.
 4. Enter or correct the paper title if required.
@@ -130,8 +130,9 @@ attention. A failed refresh keeps the last useful snapshot.
 
 ## Back up and restore metadata
 
-Before you start: choose a user-controlled location for the backup file. Keep PDFs and other original
-documents separately because the metadata archive does not contain their bytes.
+Before you start: choose a user-controlled location for the backup file. The metadata archive does not
+contain PDFs. To include local PDFs, use the library backup described in
+[Backup and transfer](../organizing/#backup-and-transfer).
 
 1. Open `More > Backup`.
 2. Choose `Create metadata backup` and save the exported file to a user-selected location.

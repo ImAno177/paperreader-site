@@ -95,7 +95,8 @@ Normal flow:
 
 1. Choose list or grid layout.
 2. Search locally, sort, or apply a collection and reading-status filter.
-3. Open a card for Paper Detail, or use `Read` when a supported mobile version or local PDF exists.
+3. Tap a card to read it when a mobile version or local PDF exists. Use its Paper details button or a
+   long press to open Paper Detail.
 4. Manage versions, downloads, collections, status, or removal from Paper Detail.
 
 Library can show loading, data failure, an empty collection with `Find paper`, and a filter with no
@@ -155,7 +156,7 @@ open in either frame.
 ## Original PDF reader
 
 The PDF reader is the fidelity fallback for a downloaded or imported file. It supports search, zoom,
-page navigation, exact-file progress, reading sessions, and page bookmarks. PDF text highlights remain
+page navigation, exact-file progress, reading sessions, page bookmarks, and the PDF's own outline. PDF text highlights remain
 disabled until the renderer has a stable selection and source-map contract.
 
 ## Updates and History
@@ -172,11 +173,15 @@ Removing a History entry does not remove the saved paper.
 | --- | --- | --- |
 | Appearance | Visual theme and System/Light/Dark mode | The controls are independent and persist separately |
 | Collections | Create, rename, delete, and inspect collections | Deleting a collection leaves its papers in Library |
-| Reading & imports | Import a local PDF into private storage | The file is selected, reviewed, validated, copied, then added |
+| Import PDF | Import a local PDF into private storage | The file is selected, reviewed, validated, copied, then added |
 | Background updates | Opt-in saved-search refresh and notifications | Checks are network-constrained and can be disabled without deleting searches |
-| Backup | Export or restore metadata | Restore previews counts and excludes PDFs, caches, credentials, and extension APKs |
+| Backup | Metadata and library backup, BibTeX and RIS transfer, and Markdown export | Imports and restores show a preview first; only the library backup includes PDFs |
 | Sources | Install, update, enable, disable, or inspect extensions | Signed metadata and PackageInstaller confirmation are required |
+| Tags | Rename or delete tags | Deleting a tag leaves its papers in Library |
+| Highlights | List every saved highlight, newest first | An entry opens the reader at the highlight in its exact document |
+| Stats | Library totals, reading time for the last seven days, and the reading streak | Daily minutes are not part of a backup |
 | Download queue | Inspect active, failed, and completed file work | Aggregate progress and per-task actions stay available from a dedicated branch |
+| Settings | Search and open app settings | Descriptions act as search terms |
 | About | Product and license information | This screen does not change Library data |
 
 ## States outside the gallery

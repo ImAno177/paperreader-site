@@ -51,7 +51,7 @@ valid local PDF exists, the original reader remains the fidelity fallback.
 
 ## Local PDF import fails
 
-Repeat `More > Reading & imports > Choose PDF` and confirm the picker still grants access to the file.
+Repeat `More > Import PDF > Choose PDF` and confirm the picker still grants access to the file.
 Review the file size, detected metadata, and page count before `Import PDF`. An invalid or unavailable
 selection should leave the existing Library unchanged; choose a different file rather than deleting
 the Library entry.

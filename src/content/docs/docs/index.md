@@ -57,8 +57,8 @@ on identity, versions, caching, or annotations.
 ## Product map
 
 The five root destinations are `Library`, `Search`, `Updates`, `History`, and `More`. Phones use bottom
-navigation; wider layouts use a navigation rail. `More` contains Appearance, Collections, Reading &
-imports, Background updates, Backup, Sources, and About.
+navigation; wider layouts use a navigation rail. `More` groups its branches as Personalize, Reading,
+Data and sources, and App.
 
 The [screen guide](./screens/) explains each destination. The [reference page](./reference/) provides
 the compact state and source-of-truth maps.
