@@ -129,6 +129,7 @@ export function initThemeSwitcher() {
   );
 
   document.querySelectorAll('[data-role="theme-toggle"]').forEach((button) => {
+    button.hidden = false;
     button.addEventListener('click', () => {
       if (transitionBusy) return;
       transitionBusy = true;

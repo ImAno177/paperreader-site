@@ -22,6 +22,7 @@ const repoUrl = 'https://github.com/ImAno177/PaperReader';
 
 const screens = {
   library: {
+    name: 'Library',
     href: `${baseUrl}docs/screens/#library-screen`,
     light: {
       src: 'showcase/library-light.png',
@@ -33,6 +34,7 @@ const screens = {
     },
   },
   search: {
+    name: 'Search',
     href: `${baseUrl}docs/screens/#search-screen`,
     light: {
       src: 'showcase/search-light.png',
@@ -182,7 +184,7 @@ const docs = [
         </div>
         <div class="proof-media proof-media-pair">
           {[screens.search, screens.library].map(async (screen) => (
-            <a class="screen-link proof-screen" data-reveal href={screen.href} aria-label={`Open ${screen.light.alt} documentation`}>
+            <a class="screen-link proof-screen" data-reveal href={screen.href} aria-label={`Open ${screen.name} screen documentation`}>
               <div class="showcase-image-wrap">
                 <img
                   data-scale-image

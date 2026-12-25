@@ -31,8 +31,16 @@ for (const [file, { html }] of pages) {
   // Starlight gives the 404 page a canonical URL that GitHub Pages does not serve as a directory.
   const content = path === '404.html' ? html.replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>/g, '') : html;
 
-  for (const link of new Set(attributes(content, 'href|src|data-light-src|data-dark-src'))) {
-    const url = new URL(link, new URL(base + path, origin));
+  const previewImages = [...content.matchAll(/<meta property="og:image" content="([^"]*)"/g)].map((match) => decode(match[1]));
+  for (const link of new Set([...attributes(content, 'href|src|data-light-src|data-dark-src'), ...previewImages])) {
+    let url;
+    try {
+      url = new URL(link, new URL(base + path, origin));
+      decodeURIComponent(url.pathname + url.hash);
+    } catch {
+      problems.push(`${file}: ${link} is malformed`);
+      continue;
+    }
     if (url.origin !== new URL(origin).origin) continue;
 
     const target = decodeURIComponent(url.pathname);
