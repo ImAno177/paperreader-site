@@ -23,7 +23,7 @@ PaperReader resolves readable content in this order:
 5. the original PDF when the file exists.
 
 The current mobile path is the exact-version arXiv HTML manifestation. Other papers can be PDF-only or
-unavailable. Paper Detail names the available version, source, access, and license before the user
+unavailable. Paper Detail names the available version, source, and license before the user
 chooses an action.
 
 ## The mobile reader

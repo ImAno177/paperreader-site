@@ -52,8 +52,9 @@ Themes cannot inject Compose code, layouts, JavaScript, arbitrary resources, or 
 Official and user stores are Ed25519-signed strict JSON indexes. The host pins the official store URL,
 store ID, and public key. User stores require explicit public-key fingerprint confirmation.
 
-Before an APK can bind or install, the host checks the signed package name, version code, API range,
-extension kind, SHA-256, byte size, signer certificate, exported service, and contract metadata. A
+Before installation, the host checks the downloaded APK's SHA-256 and byte size. Before installation and
+before binding, it checks the package name, version code, API range, extension kind, signer certificate,
+exported service, and contract metadata. A
 catalog entry is not permission to install, and a package broadcast is not a substitute for trust
 reconciliation.
 

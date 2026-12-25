@@ -11,7 +11,7 @@ repository, not by this site.
 
 ## Local website
 
-Use Node.js 22 or newer and pnpm:
+Use Node.js 22.12 or newer and pnpm:
 
 ```powershell
 pnpm install
@@ -31,7 +31,7 @@ src/pages/index.astro       Landing page
 src/content/docs/docs/      Starlight pages
 src/layouts/                Landing document shell
 src/styles/                 Landing and docs styles
-src/scripts/                Optional GSAP enhancement
+src/scripts/                Theme switcher and optional GSAP motion
 public/showcase/            Selected Android captures
 ```
 
@@ -46,7 +46,7 @@ content loads. Reduced-motion settings skip that enhancement.
    guide.
 4. Use numbered steps for procedures, tables for compact mappings, and paragraphs for reasoning.
 5. Label conditional and deferred behavior where a reader could mistake it for a shipped feature.
-6. Add a route to `astro.config.mjs` only when a new page needs an intentional sidebar position.
+6. Add every new page to the `sidebar` list in `astro.config.mjs`. Unlisted pages do not appear there.
 
 Do not copy the same contract into several pages. Keep one detailed explanation and link to it from the
 other guides.
@@ -73,9 +73,9 @@ completed installer session also need implementation or test evidence.
 
 ## Publishing check
 
-1. Run `pnpm build`.
+1. Run `pnpm build`, then `pnpm check:links`.
 2. Start `pnpm preview` and inspect the documentation home, one workflow, Screens, and Architecture.
 3. Test Light and Dark mode at desktop width and at a narrow iPhone-class width.
 4. Follow every changed relative link and confirm that each image resolves under the repository base.
 5. Check mobile table scrolling, heading wrapping, keyboard focus, and 44 CSS pixel website targets.
-6. Push the branch, wait for the Pages workflow, then verify the public URL.
+6. Merge to `main`, wait for the Pages workflow, then verify the public URL.

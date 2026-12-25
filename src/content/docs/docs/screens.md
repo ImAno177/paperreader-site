@@ -77,7 +77,7 @@ redelivery. For connected-test commands and policy, see the
 
 | Root destination | Purpose | Typical next step |
 | --- | --- | --- |
-| Library | Open saved papers, filter, sort, organize, or start reading | Open a paper, use quick `Read`, or go to Search |
+| Library | Open saved papers, filter, sort, organize, or start reading | Tap a paper to read it, open its Paper details, or go to Search |
 | Search | Discover records across installed providers | Enter a query, inspect provider status, then open or save a result |
 | Updates | Review saved-search results, downloads, and pending work | Refresh, retry, cancel, remove, or open a completed result |
 | History | Return to recently opened papers | Reopen a paper or remove its History entry |
@@ -89,8 +89,8 @@ branch screens retain a back action instead of adding another root destination.
 ## Library screen
 
 Library owns the local collection. Its controls cover layout, sorting, filters, collection selection,
-and local search. A saved card can show the title, authors, provider/version context, reading status,
-annotation count, local-copy state, and a quick `Read` action.
+and local search. A saved card can show the title, source, year, reading status, progress, and
+highlight count. List cards also show authors and an identifier. Each card has a Paper details button.
 
 Normal flow:
 
@@ -100,7 +100,7 @@ Normal flow:
    long press to open Paper Detail.
 4. Manage versions, downloads, collections, status, or removal from Paper Detail.
 
-Library can show loading, data failure, an empty collection with `Find paper`, and a filter with no
+Library can show loading, data failure, an empty Library with `Find a paper`, and a filter with no
 matches. These states do not mean the same thing and should keep separate recovery actions.
 
 ## Search screen
@@ -113,7 +113,7 @@ Normal flow:
 
 1. Enter a title, phrase, or exact identifier.
 2. Submit and let providers settle independently.
-3. Retry only a failed provider when other results already exist.
+3. If a provider fails, use `Retry` to run the whole search again.
 4. Open a result and inspect the metadata preview.
 5. Choose `Save` to add the exact record to Library.
 
@@ -128,8 +128,9 @@ status, local files, and actions.
 
 Normal flow:
 
-1. Open a record from Library, Search, Updates, or History.
-2. Check identity, source, version, access, and license information.
+1. Open a record with its Paper details button in Library, with `Open` in Search, or from the Download
+   queue.
+2. Check identity, source, version, and license information.
 3. Choose a manifestation, then read, download, export, or open its source page.
 4. Use More actions to copy an identifier, manage collections, or remove the saved paper.
 
@@ -183,6 +184,7 @@ Removing a History entry does not remove the saved paper.
 | Stats | Library totals, reading time for the last seven days, and the reading streak | Daily minutes are not part of a backup |
 | Download queue | Inspect active, failed, and completed file work | Aggregate progress and per-task actions stay available from a dedicated branch |
 | Settings | Search and open app settings | Descriptions act as search terms |
+| Help and feedback | Links for help and reporting problems | This branch does not change Library data |
 | About | Product and license information | This screen does not change Library data |
 
 ## States outside the gallery

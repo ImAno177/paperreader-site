@@ -14,8 +14,8 @@ Status: implemented local organization surfaces for the current host branch.
 
 ## Library is the local collection
 
-Library supports list and grid layouts, local search, sorting, collection filters, reading-status
-filters, and a quick `Read` action when a supported reader or local file is available. Reading status is
+Library supports list and grid layouts, local search, sorting, collection filters, and
+reading-status filters. Tap a card to read when an arXiv version or local PDF is available. Reading status is
 independent of provider identity and can be changed without replacing the source record.
 
 The normal organization path is:
@@ -45,7 +45,7 @@ entry, not the saved paper. Use Library when you want to manage the paper itself
 
 ## Updates and saved searches
 
-Updates groups saved-search refreshes, downloads, extraction work, and other persisted tasks. A task can
+Updates groups saved-search refreshes and PDF downloads. A download can
 be queued, running, completed, failed, cancelled, retried, or removed.
 
 Saved searches keep their provider snapshot. Background refresh is opt-in, sequential across searches,

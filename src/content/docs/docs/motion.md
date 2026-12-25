@@ -10,13 +10,15 @@ delay access to a screen.
 
 | Surface | Behavior | Guardrail |
 | --- | --- | --- |
-| Page entry | Small `opacity` and `translateY` rise for the nav and hero copy | CSS fallback; 420ms maximum |
-| Section reveal | Batched GSAP ScrollTrigger reveal for cards | 12px travel, short stagger, one pass |
+| Page entry | Small `opacity` and `translateY` rise for the nav and hero copy | CSS only; 420ms each, with an 80ms delay on the hero copy |
+| Section reveal | Batched GSAP ScrollTrigger rise for headings, copy blocks, and cards; text stays visible | 12px travel, short stagger, one pass |
 | Screen images | Scroll-linked scale from `0.96` to `1` with `ease: none` | `transform` and `opacity` only |
-| Card hover | A small upward translation and image scale | No layout change; touch remains usable |
+| Card hover | A small upward translation and a larger frame shadow | No layout change; touch remains usable |
 | Theme change | The new light or dark theme reveals from the theme-control origin and expands across the viewport | Native View Transition API; 820ms circular `clip-path` reveal |
 
-The implementation is in [`src/scripts/field-notes-motion.js`](https://github.com/ImAno177/paperreader-site/blob/main/src/scripts/field-notes-motion.js).
+The scroll-linked motion is in [`src/scripts/field-notes-motion.js`](https://github.com/ImAno177/paperreader-site/blob/main/src/scripts/field-notes-motion.js).
+Page entry and hover are in `src/styles/global.css`. The theme reveal is in `src/scripts/theme-switcher.js`
+and `src/styles/theme.css`.
 GSAP is imported only after the page loads its module script, so the core landing content does not
 depend on the animation bundle.
 
@@ -28,7 +30,7 @@ available when JavaScript is disabled.
 
 ## Responsive behavior
 
-The animation enhancement does not pin sections or move body copy. This keeps scroll behavior predictable
+The animation enhancement does not pin sections, and copy blocks move at most 12px. This keeps scroll behavior predictable
 on touch devices, including narrow phone widths. Images reserve their aspect ratio before loading, and
 the mobile grid reduces to one column on very narrow screens.
 

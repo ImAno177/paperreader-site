@@ -25,10 +25,8 @@ the device by default.
 1. Open `Search` from the root navigation.
 2. Enter a title, phrase, DOI, arXiv ID, PMID, or PMCID.
 3. Submit the query and let the provider cards finish independently.
-4. If one provider fails, keep the successful results and retry only the failed provider when a retry
-   action appears.
-5. Open a result and check its title, authors, identifiers, provider, version, abstract, and access
-   information.
+4. If one provider fails, results from the others stay visible. `Retry` runs the whole search again.
+5. Open a result and check its title, authors, identifiers, provider, version, abstract, and license.
 6. Choose `Save`. Opening a preview alone does not add a record to Library.
 
 Expected result: the paper appears in `Library` with the exact identifiers and provider provenance
@@ -40,7 +38,7 @@ the exact metadata; it never saves a Google snippet as the paper record.
 
 ## Choose how to read
 
-1. Open the saved paper from `Library`.
+1. In `Library`, tap the paper's `Paper details` button, or long-press its card.
 2. In Paper Detail, inspect `Versions & files`.
 3. Choose the mobile reader when verified HTML exists for the exact manifestation and revision.
 4. Choose the original PDF when visual fidelity matters or mobile HTML is unavailable.

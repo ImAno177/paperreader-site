@@ -19,7 +19,7 @@ similar titles are not silently merged.
 The Search screen keeps the eight most recent submitted queries locally and shows up to five matching
 recent-query rows. `All sources` and `Has results` filters make it possible to inspect a provider-specific
 view. Each provider reports its own loading, success, rate-limited, invalid, or unavailable state. A
-failed provider can be retried without discarding successful results from another provider.
+failed provider does not hide results from another. `Retry` runs the whole search again.
 
 When a result card is opened, PaperReader shows the same metadata preview used before saving a paper in
 the Library. Opening a preview does not save it. Saving is an explicit action, and a saved result can
@@ -33,8 +33,8 @@ snippets are never treated as paper metadata.
 ## Library and organization
 
 Saved papers live in a Room-backed local Library. The screen supports list and grid layouts, a local
-search field, collection filters, sorting, reading-status filters, and a quick `Read` action when a
-readable or local file is available. A paper can be marked as unread, reading, or finished without
+search field, collection filters, sorting, and reading-status filters. Tap a card to read when an arXiv
+version or local PDF is available. A paper can be marked as unread, reading, or finished without
 changing its source record.
 
 The library can be organized without a cloud account:
@@ -46,7 +46,7 @@ The library can be organized without a cloud account:
 - History records opened papers and can remove an entry without deleting the saved paper.
 - Bookmarks and annotations stay attached to the exact local document or PDF page they describe.
 - Saved searches keep a provider snapshot and can be refreshed from Updates.
-- Downloads and extraction tasks appear in the Updates queue with progress, retry, cancel, or remove
+- PDF downloads appear in the Updates queue with progress, retry, cancel, or remove
   actions.
 - Metadata and library backup, BibTeX and RIS transfer, Markdown notes export, and local PDF import
   live under More. Imports and restores show a preview before they change the library.
@@ -54,7 +54,7 @@ The library can be organized without a cloud account:
 ## Paper Detail and versions
 
 Paper Detail is the decision point between a record and a file. It shows the title, authors, abstract,
-identifiers, provider observations, manifestations, version, source, access, license, and reading
+identifiers, provider observations, manifestations, version, source, license, and reading
 status that are available for the saved paper.
 
 From a manifestation card, the user can choose a mobile reader when a verified HTML version exists,
@@ -68,7 +68,7 @@ so an updated manifestation does not silently replace the exact version already 
 Supported arXiv papers can open as a selectable, searchable mobile document with a table of contents,
 figures, tables, MathML, adjustable text size, reading progress, and exact-document annotations. The
 current mobile path is the verified exact-version arXiv HTML manifestation. Other manifestations can be
-unavailable or PDF-only. The reader labels whether the document is cached or saved offline.
+unavailable or PDF-only. Paper Detail shows whether the HTML is cached or kept offline.
 
 The mobile reader provides:
 
@@ -93,7 +93,7 @@ verified app artifact and reports the difference.
 
 Updates combines saved-search refresh results, download tasks, and paper actions that need attention.
 Saved-search refresh is opt-in, sequential, network-constrained, and reports only newly unread results.
-History is a separate chronological list of reading sessions, with the last-read time and total reading
+History is a separate list of the papers you have read, with the last-read time and total reading
 duration visible for each entry.
 
 Every long-running operation has an explicit state. Loading, empty, offline, rate-limited, invalid,
