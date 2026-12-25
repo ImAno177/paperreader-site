@@ -3,9 +3,10 @@ title: Screens
 description: Android screens, visible controls, states, and normal next actions.
 ---
 
-This guide pairs Android captures with the behavior documented by the host contract. The captures date
-from August and September 2026 and use the Neobrutalism preset. The app now defaults to the Warm paper
-preset, so colors, type, and some controls look different. Each image shows one visible state. The text explains what the screen owns and what the user can do next.
+This guide pairs Android captures with the behavior documented by the host contract. Each image
+shows one visible state. The text explains what the screen owns and what the user can do next. Captures
+without a note date from December 2026 and use the default Warm paper preset. Older captures use the
+Neobrutalism preset and say so.
 The local emulator audit below is marked explicitly so runtime evidence is not confused with a
 concept render.
 
@@ -17,8 +18,8 @@ request, saved file, or completed background task.
 ### Library
 
 <div class="docs-screen-pair">
-  <img src="../../showcase/library-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader Library in Light mode with saved papers, filters, and Read actions">
-  <img src="../../showcase/library-dark.png" width="1080" height="2400" loading="lazy" alt="PaperReader Library in Dark mode with the same saved papers, filters, and Read actions">
+  <img src="../../showcase/library-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader Library in Light mode with saved papers, status filters, and Paper details buttons">
+  <img src="../../showcase/library-dark.png" width="1080" height="2400" loading="lazy" alt="PaperReader Library in Dark mode with the same saved papers, status filters, and Paper details buttons">
 </div>
 
 ### Search
@@ -37,12 +38,32 @@ request, saved file, or completed background task.
 
 ### Mobile reader
 
+These captures date from August 2026 and use the Neobrutalism preset.
+
 <div class="docs-screen-pair">
   <img src="../../showcase/attention-mobile-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader mobile reader in Light mode at the beginning of Attention Is All You Need">
   <img src="../../showcase/attention-mobile-dark.png" width="1080" height="2400" loading="lazy" alt="PaperReader mobile reader in Dark mode at the beginning of Attention Is All You Need">
 </div>
 
+### Sources
+
+The installed arXiv source is a test build, so the store also offers its published arXiv release.
+
+<div class="docs-screen-pair">
+  <img src="../../showcase/sources-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader Sources in Light mode with the official store, installed arXiv source, and available extensions">
+  <img src="../../showcase/sources-dark.png" width="1080" height="2400" loading="lazy" alt="PaperReader Sources in Dark mode with the official store, installed arXiv source, and available extensions">
+</div>
+
+### More and Download queue
+
+<div class="docs-screen-pair">
+  <img src="../../showcase/more-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader More in Light mode with Personalize, Reading, and Data and sources groups">
+  <img src="../../showcase/queue-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader Download queue in Light mode with three completed PDF downloads">
+</div>
+
 ### Source failures
+
+These captures date from August 2026 and use the Neobrutalism preset.
 
 <div class="docs-screen-pair">
   <img src="../../showcase/sources-error-light.png" width="1080" height="2400" loading="lazy" alt="PaperReader Sources in Light mode showing unavailable provider states">
@@ -189,6 +210,6 @@ Removing a History entry does not remove the saved paper.
 
 ## States outside the gallery
 
-This guide also covers Updates, History, More, Appearance, Backup, Import PDF, Collections, About,
+This guide also covers Updates, History, Appearance, Backup, Import PDF, Collections, About,
 the empty Library, and transient task states. They are not shown above because the paired captures
 focus on the core find, save, inspect, read, and source-recovery loop.

@@ -61,6 +61,19 @@ During the follow-up visual review, the Search Light file was found to contain a
 incorrect public copy is preserved in `archive-before-search-light-fix-2026-08-23/`; the corrected
 Search Light capture now replaces both the public copy and the dated recapture in the table below.
 
+## December 2026 recapture
+
+On 2026-12-25 the Library, Search, Paper detail, and Sources pairs, plus More and Download queue in Light,
+were recaptured on an API 37 emulator from host commit `b11b5a9` with the Warm paper preset. The files are
+in `public/showcase/`. The Library, Search, and Paper detail files they replace are unchanged in
+`recaptured-2026-08-23/`.
+
+- The arXiv source was a test build, so Sources lists arXiv as both installed and available.
+- The recaptured mobile reader pair is on hold. That build collapses each author affiliation into a
+  "Details" control, and the toolbar covers the first line at the top of a paper. The August pair stays until
+  the app is fixed and the reader is captured again.
+- `sources-error-*.png` now appears only in the docs, as evidence of failure states.
+
 ## Theme-paired landing captures
 
 The landing page now keeps Light and Dark evidence paired for every selected destination. These are
@@ -73,4 +86,4 @@ site theme as well.
 | Search | `search-light.png` | `search-dark.png` |
 | Paper detail | `arxiv-detail-light.png` | `arxiv-detail-dark.png` |
 | Mobile reader | `attention-mobile-light.png` | `attention-mobile-dark.png` |
-| Sources | `sources-error-light.png` | `sources-error-dark.png` |
+| Sources | `sources-light.png` | `sources-dark.png` |
