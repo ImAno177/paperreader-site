@@ -65,7 +65,7 @@ remains available, but `Read` does not silently trust it.
 
 - [Workflows](../workflows/) gives the full steps for search, offline reading, PDF import, saved searches,
   backup, and sources.
-- [Screens](../screens/) identifies the controls and visible states in the current app captures.
+- [Screens](../screens/) identifies the controls and visible states in the app captures.
 - [Concepts](../concepts/) explains why works, manifestations, artifacts, and provider observations are
   stored separately.
 - [Troubleshooting](../troubleshooting/) starts from no results, unavailable readers, invalid files,

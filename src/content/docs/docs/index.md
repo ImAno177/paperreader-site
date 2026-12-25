@@ -20,7 +20,7 @@ signed source extension is installed and usable.
   </a>
   <a class="wiki-card" href="./screens/">
     <strong>Understand a screen</strong>
-    <span>See the current Light and Dark captures, visible controls, and normal next actions.</span>
+    <span>See Light and Dark captures, visible controls, and normal next actions.</span>
   </a>
   <a class="wiki-card" href="./troubleshooting/">
     <strong>Recover from a problem</strong>

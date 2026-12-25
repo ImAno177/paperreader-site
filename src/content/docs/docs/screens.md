@@ -1,10 +1,11 @@
 ---
 title: Screens
-description: Current Android screens, visible controls, states, and normal next actions.
+description: Android screens, visible controls, states, and normal next actions.
 ---
 
-This guide pairs current Android captures with the behavior documented by the host contract. Each
-image shows one visible state. The text explains what the screen owns and what the user can do next.
+This guide pairs Android captures with the behavior documented by the host contract. The captures date
+from August and September 2026 and use the Neobrutalism preset. The app now defaults to the Warm paper
+preset, so colors, type, and some controls look different. Each image shows one visible state. The text explains what the screen owns and what the user can do next.
 The local emulator audit below is marked explicitly so runtime evidence is not confused with a
 concept render.
 
