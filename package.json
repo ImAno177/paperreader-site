@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.7",
     "astro": "^7.3.3",
-    "gsap": "^3.15.0"
+    "gsap": "^3.15.0",
+    "sharp": "^0.35.5"
   }
 }

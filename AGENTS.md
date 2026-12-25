@@ -25,5 +25,6 @@ This file lists only rules specific to this Astro site.
 - Verify product claims against the PaperReader product specification. The Android repository is the
   source of truth.
 - Extend the nearest existing docs page before adding a route.
-- Links and image paths must work under `/paperreader-site/`. Check changed links with `pnpm preview`.
+- Links and image paths must work under `/paperreader-site/`. After a build,
+  `pnpm check:links` checks every internal link, anchor, and image in `dist/`.
 - Never commit `.agents/scratch/`. It is gitignored.

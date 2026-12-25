@@ -50,7 +50,7 @@ request, saved file, or completed background task.
 
 ### Local emulator audit
 
-These captures were taken from the local API 36 emulator (`emulator-5554`) on 2026-09-07 after the
+These captures were taken from a local API 36 emulator on 2026-09-07 after the
 readable-document and Download queue smoke run. The run exercised real search, PDF download state,
 provider-backed HTML, and app-private asset caching. The final capture uses the unchanged
 Neobrutalism preset and shows the five additional PaperReader color choices in Appearance.
@@ -69,8 +69,8 @@ Neobrutalism preset and shows the five additional PaperReader color choices in A
 
 The local app connected run executed 85 app cases: all functional assertions passed, while one
 `ActivityScenarioRule` teardown reported that the activity did not reach `DESTROYED` after share
-redelivery. This harness-only result is recorded in the [testing guide](/paperreader-site/docs/testing/)
-and was not hidden by adding a GitHub-only test.
+redelivery. For connected-test commands and policy, see the
+[Android testing guide](https://github.com/ImAno177/PaperReader/blob/main/docs/TESTING.md).
 
 ## Root navigation
 
