@@ -10,6 +10,11 @@ This file lists only rules specific to this Astro site.
 - Dependency overrides live in `pnpm-workspace.yaml`, not in `package.json`.
 - Before opening a pull request, `BASE_PATH=/paperreader-site pnpm build` must pass. In PowerShell,
   set `$env:BASE_PATH = '/paperreader-site'` first.
+- CI is manual: dispatch `ci.yml` on a branch to build and check links there. `deploy.yml` builds `main`
+  and checks links before upload, so a push to `main` is not built twice. Semgrep runs in `ci.yml` on
+  pushes to `main`. Pin every action to a full commit SHA with a version comment.
+- Dependency overrides for transitive build-time packages stay in `pnpm-workspace.yaml`. Dependabot
+  security updates that need a major bump in a dependency's range need an override.
 
 ## Screenshots
 
