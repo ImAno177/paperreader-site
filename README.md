@@ -116,9 +116,13 @@ before opening a pull request.
 
 ## Publishing
 
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds static output and
-publishes it through GitHub Pages after a push to `main` or a manual dispatch. A new Pages setup must
-use **GitHub Actions** as its Pages source.
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds static output, checks
+internal links, and publishes it through GitHub Pages after a push to `main` or a manual dispatch. A new
+Pages setup must use **GitHub Actions** as its Pages source.
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on a manual dispatch only. The dispatch builds
+the site and checks links on the chosen branch. Its Semgrep scan also runs on each push to `main`. Dependabot
+proposes npm and GitHub Actions updates on the 1st and 15th of each month, and groups minor and patch updates.
 
 Before publishing, run `pnpm build`, inspect the landing page and representative documentation routes
 with `pnpm preview`, check Light and Dark mode at desktop and narrow widths, and follow every changed
